@@ -1,6 +1,6 @@
 import os;
 import string;
-import random
+import random;
 # os.path.dirname -> retorna o nome do caminho de diretório do arquivo. -> os.path.dirname('/home/user/file.txt') => /home/user
 # os.path.abspath -> retorna uma versão absoluta normalizada do nome do caminho  -> os.path.abspath('file.txt') => /home/user/file.txt
 # os.path.join -> junta um ou mais componentes de caminho de forma inteligente ->os.path.join(pasta, subtpasta, arquivo) => pas/subtpasta/arquivo
@@ -79,7 +79,7 @@ def menu():
     tentativas = 3
     while tentativas > 0:
 
-        escolha = input("Digite o número do método desejado: ")
+        escolha = input("\n\nDigite o número do método desejado: ")
         if escolha not in metodos:
             tentativas -= 1
             print("Escolha inválida, informe um número válido. Número de tentativas restantes: ", tentativas)
@@ -196,6 +196,6 @@ if __name__ == "__main__":
             print("\n\nMensagem cifrada: ", texto_cifrado)
 
         arquivo_saida = nomearArquivo(nome_arquivo, metodo)  
-        caminho_final = escritor(arquivo_saida, metodo, conteudo)      
+        caminho_final = escritor(arquivo_saida, metodo, texto_cifrado)      
 
 
