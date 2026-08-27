@@ -18,39 +18,39 @@ def buscarArquivo(nome_arquivo, diretorio=None):
 def leitor(nome_arquivo, endcoding = "utf-8"):
 
     diretorio = os.path.dirname(os.path.abspath(__file__)) # -> Retorna o diretorio pai do caminho do arquivo absoluto 
-    # caminho = os.path.join(diretorio, nome_arquivo)
-    caminho_local = os.path.join(diretorio, nome_arquivo)
+    caminho = os.path.join(diretorio, nome_arquivo)
+    # caminho_local = os.path.join(diretorio, nome_arquivo)
 
-    candidatos = [caminho_local] if os.path.isfile(caminho_local) else[]
+    # candidatos = [caminho_local] if os.path.isfile(caminho_local) else[]
 
-    if not candidatos:
-        print(f"O arquivo não está na pasta. Buscando no sistema...")
-        candidatos = buscarArquivo(nome_arquivo)
-    if not candidatos:
-        return None
+    # if not candidatos:
+    #     print(f"O arquivo não está na pasta. Buscando no sistema...")
+    #     candidatos = buscarArquivo(nome_arquivo)
+    # if not candidatos:
+    #     return None
     
-    for caminho in candidatos:
-        print(f"Debug: lendo o arquivo em caminho: {caminho}")
-        try:
-            with open (caminho, 'r', encoding= endcoding) as arquivoAberto:
-                return arquivoAberto.read()   
-        except Exception: #Exception vai capturar qualquer erro que aparecer
-            print(f"Aviso: Não foi possível ler o arquivo. Tentendo próxima opção...")
-            break
+    # for caminho in candidatos:
+    #     print(f"Debug: lendo o arquivo em caminho: {caminho}")
+    #     try:
+    #         with open (caminho, 'r', encoding= endcoding) as arquivoAberto:
+    #             return arquivoAberto.read()   
+    #     except Exception: #Exception vai capturar qualquer erro que aparecer
+    #         print(f"Aviso: Não foi possível ler o arquivo. Tentendo próxima opção...")
+    #         break
 
-    # if not os.path.isfile(caminho):
-    #     print(f"'{nome_arquivo}' não está na pasta do script. Buscando no sistema...")
+    if not os.path.isfile(caminho):
+        print(f"'{nome_arquivo}' não está na pasta do script. Buscando no sistema...")
 
-    #     encontrado = buscarArquivo(nome_arquivo)
-    #     if encontrado is None:
-    #         print((f"Erro: o arquivo {nome_arquivo} não foi encontrado."))
-    #         return None
+        encontrado = buscarArquivo(nome_arquivo)
+        if encontrado is None:
+            print((f"Erro: o arquivo {nome_arquivo} não foi encontrado."))
+            return None
         
-    #     caminho = encontrado
-    # print(f"Debug: lendo o arquivo em caminho: {caminho}")
+        caminho = encontrado
+    print(f"Debug: lendo o arquivo em caminho: {caminho}")
 
-    # with open (caminho, 'r', encoding= endcoding) as arquivoAberto:
-    #     return arquivoAberto.read()
+    with open (caminho, 'r', encoding= endcoding) as arquivoAberto:
+        return arquivoAberto.read()
 
 def escritor(nome_arquivo_saida, metodo, conteudo, encoding="utf-8"):
     caminho_saida = os.path.join(os.path.dirname(os.path.abspath(__file__)), nome_arquivo_saida)
@@ -62,7 +62,7 @@ def escritor(nome_arquivo_saida, metodo, conteudo, encoding="utf-8"):
     return caminho_saida
 
 def nomearArquivo(nome_arquivo, metodo):
-    nome, extensao = os.path.splitext(nome_arquivo)
+    nome, extensao = os.path.splitext(nome_arquivo) #divide o nome do arquivo em nome e extensão
     return f"{nome}_{metodo}{extensao}"
 
 def menu():
@@ -130,6 +130,8 @@ def criar_mascara():
 
     # Cria uma cópia do alfabeto
     mascara = list(alfabeto)
+
+    random.seed(8)  # Inicializa o gerador de números aleatórios com base no tempo atual
 
     # Embaralha aleatoriamente
     random.shuffle(mascara)
