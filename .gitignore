@@ -1,0 +1,6 @@
+*.py
+!main.py
+funcionamento.md
+*pyc
+
+cifragem/
